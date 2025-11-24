@@ -115,7 +115,7 @@ Let's make a simple example.
 Upload some data:
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
-ts_tweets <- readRDS("/Users/righetti/Library/Mobile Documents/com~apple~CloudDocs/Research/GitHub/Time-Series-Analysis-With-R/data/ts_tweets.rds")
+ts_tweets <- readRDS("data/ts_tweets.rds")
 head(ts_tweets)
 ```
 
@@ -228,7 +228,8 @@ As all the assumptions are met, we can take a look at the overall fit. It doesn'
 
 ```{r fig.height=5, fig.width=5}
 par(mar=c(0,0,0,0))
-plot(var_fit)
+plot(var_fit, names = "pro")
+plot(var_fit, names = "anti")
 ```
 
 The not-so-good fit is probably related to the fact that both variables in the VAR system are not highly correlated. Most coefficients are not statistically significant and the overall R-square is small. 
